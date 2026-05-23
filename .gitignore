@@ -1,0 +1,18 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+.env
+.env.*
+
+# Runtime data
+data/*.db
+data/*.db-*
+reports/*
+!reports/.gitkeep
+uploads/*
+!uploads/.gitkeep
+
+# OS/editor
+.DS_Store
+Thumbs.db

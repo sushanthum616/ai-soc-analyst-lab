@@ -1,0 +1,35 @@
+services:
+  soclab:
+    build:
+      context: .
+      target: runtime
+    image: ai-soclab:latest
+    container_name: ai-soclab
+    restart: unless-stopped
+
+    ports:
+      - "8000:8000"   # FastAPI + web dashboard
+
+    environment:
+      # Optional: set your OpenAI key here (or use a .env file)
+      # OPENAI_API_KEY: ${OPENAI_API_KEY}
+      PYTHONUNBUFFERED: "1"
+
+    volumes:
+      # Persist the SQLite database and generated reports outside the container
+      - soclab-data:/app/data
+      - soclab-reports:/app/reports
+      # Mount your own log files for analysis without rebuilding
+      - ./samples:/app/samples:ro
+
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  soclab-data:
+  soclab-reports:

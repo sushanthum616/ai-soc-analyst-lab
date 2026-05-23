@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run SOC CLI on sample auth.log",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "console": "integratedTerminal",
+      "args": [
+        "--log",
+        "samples/auth.log",
+        "--ai",
+        "--verbose",
+        "--report",
+        "--json"
+      ]
+    },
+    {
+      "name": "Run FastAPI Dashboard",
+      "type": "python",
+      "request": "module",
+      "module": "uvicorn",
+      "console": "integratedTerminal",
+      "args": [
+        "api:app",
+        "--reload"
+      ]
+    }
+  ]
+}

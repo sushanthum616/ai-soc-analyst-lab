@@ -1,0 +1,11 @@
+# User enumeration: attacker probes many invalid account names.
+Jan 20 04:22:00 webserver sshd[6001]: Invalid user admin from 10.10.50.77
+Jan 20 04:22:00 webserver sshd[6001]: Failed password for invalid user admin from 10.10.50.77 port 43000 ssh2
+Jan 20 04:22:03 webserver sshd[6001]: Invalid user administrator from 10.10.50.77
+Jan 20 04:22:03 webserver sshd[6001]: Failed password for invalid user administrator from 10.10.50.77 port 43001 ssh2
+Jan 20 04:22:06 webserver sshd[6001]: Invalid user oracle from 10.10.50.77
+Jan 20 04:22:06 webserver sshd[6001]: Failed password for invalid user oracle from 10.10.50.77 port 43002 ssh2
+Jan 20 04:22:09 webserver sshd[6001]: Invalid user jenkins from 10.10.50.77
+Jan 20 04:22:09 webserver sshd[6001]: Failed password for invalid user jenkins from 10.10.50.77 port 43003 ssh2
+Jan 20 04:22:12 webserver sshd[6001]: Invalid user postgres from 10.10.50.77
+Jan 20 04:22:12 webserver sshd[6001]: Failed password for invalid user postgres from 10.10.50.77 port 43004 ssh2

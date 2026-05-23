@@ -1,0 +1,10 @@
+# Clean baseline: normal business-hours SSH activity, should produce 0 alerts.
+Jan 16 09:00:10 webserver sshd[2001]: Accepted publickey for alice from 10.0.0.5 port 50022 ssh2
+Jan 16 09:00:10 webserver sshd[2001]: pam_unix(sshd:session): session opened for user alice by (uid=1001)
+Jan 16 09:12:33 webserver sshd[2001]: pam_unix(sshd:session): session closed for user alice
+Jan 16 10:05:42 webserver sshd[2002]: Accepted publickey for bob from 10.0.0.8 port 50023 ssh2
+Jan 16 10:05:42 webserver sshd[2002]: pam_unix(sshd:session): session opened for user bob by (uid=1002)
+Jan 16 10:44:01 webserver sshd[2002]: pam_unix(sshd:session): session closed for user bob
+Jan 16 13:20:05 webserver sshd[2003]: Accepted password for deploy from 10.0.0.12 port 50024 ssh2
+Jan 16 13:20:05 webserver sshd[2003]: pam_unix(sshd:session): session opened for user deploy by (uid=1003)
+Jan 16 13:37:18 webserver sshd[2003]: pam_unix(sshd:session): session closed for user deploy

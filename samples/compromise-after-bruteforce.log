@@ -1,0 +1,11 @@
+# High-risk scenario: brute-force failures followed by a successful login.
+Jan 19 02:14:00 webserver sshd[5001]: Failed password for ubuntu from 203.0.113.88 port 61000 ssh2
+Jan 19 02:14:05 webserver sshd[5001]: Failed password for ubuntu from 203.0.113.88 port 61001 ssh2
+Jan 19 02:14:10 webserver sshd[5001]: Failed password for ubuntu from 203.0.113.88 port 61002 ssh2
+Jan 19 02:14:15 webserver sshd[5001]: Failed password for ubuntu from 203.0.113.88 port 61003 ssh2
+Jan 19 02:14:20 webserver sshd[5001]: Failed password for ubuntu from 203.0.113.88 port 61004 ssh2
+Jan 19 02:14:25 webserver sshd[5001]: Failed password for ubuntu from 203.0.113.88 port 61005 ssh2
+Jan 19 02:14:40 webserver sshd[5001]: Accepted password for ubuntu from 203.0.113.88 port 61006 ssh2
+Jan 19 02:14:40 webserver sshd[5001]: pam_unix(sshd:session): session opened for user ubuntu by (uid=1000)
+Jan 19 02:18:22 webserver sudo: ubuntu : TTY=pts/0 ; PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/id
+Jan 19 02:20:10 webserver sshd[5001]: pam_unix(sshd:session): session closed for user ubuntu

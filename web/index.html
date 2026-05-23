@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI SOC Analyst Lab</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">SOC</span>
+      <div><strong>AI SOC Lab</strong><small>Analyst Workbench</small></div>
+    </div>
+    <nav class="side-nav" aria-label="SOC workflow navigation">
+      <button id="home-tab" class="nav-item active" type="button"><span>⌂</span>Home</button>
+      <button id="ingest-tab" class="nav-item" type="button"><span>⇧</span>Ingest</button>
+      <button id="overview-tab" class="nav-item" type="button"><span>▦</span>Overview</button>
+      <button id="alerts-tab" class="nav-item" type="button"><span>◇</span>Alerts Queue</button>
+      <button id="case-tab" class="nav-item" type="button"><span>⌕</span>Case</button>
+      <button id="reports-tab" class="nav-item" type="button"><span>▤</span>Reports</button>
+    </nav>
+    <div class="sidebar-footer">
+      <span id="api-status" class="pill muted">Checking API…</span>
+      <p>Workflow: ingest → triage → queue → investigate → escalate → report.</p>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Security Operations Center</p>
+        <h1 id="page-heading">SOC Analyst Workbench</h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="status-card compact"><strong id="analysis-count">0</strong><span>saved analyses</span></div>
+        <button id="report-btn" class="secondary" disabled>Open Report</button>
+      </div>
+    </header>
+
+    <section id="home-section" class="page-section active">
+      <section class="hero-panel panel">
+        <div>
+          <p class="eyebrow">Mission Control</p>
+          <h2>Built like a SOC workflow, not a crowded dashboard.</h2>
+          <p class="subtext">Start with log ingestion, triage findings in Overview, work the Alerts Queue, investigate one Case at a time, then export a report.</p>
+        </div>
+        <div class="feature-list">
+          <span>1. Ingest logs</span><span>2. Triage risk</span><span>3. Work queue</span><span>4. Investigate case</span><span>5. Report</span>
+        </div>
+      </section>
+      <section class="workflow-grid">
+        <article class="panel workflow-card"><span>01</span><h3>Ingest</h3><p>Upload a local log or use a sample scenario.</p><button class="secondary go-ingest" type="button">Start Ingest</button></article>
+        <article class="panel workflow-card"><span>02</span><h3>Overview</h3><p>Review severity, activity, and what needs attention first.</p><button class="secondary go-overview" type="button">Open Overview</button></article>
+        <article class="panel workflow-card"><span>03</span><h3>Alerts Queue</h3><p>Search, filter, sort, and assign statuses.</p><button class="secondary go-alerts" type="button">Open Queue</button></article>
+        <article class="panel workflow-card"><span>04</span><h3>Case</h3><p>Investigate evidence, write notes, escalate or close.</p><button class="secondary go-case" type="button">Open Case</button></article>
+      </section>
+    </section>
+
+    <section id="ingest-section" class="page-section">
+      <section class="home-grid">
+        <article class="panel upload-card">
+          <div class="section-title"><div><h2>Ingest Log Source</h2><p class="hint">Choose a sample path or upload a plain-text auth log from your device.</p></div></div>
+          <label for="log-upload" class="drop-zone"><input id="log-upload" type="file" accept=".log,.txt,text/plain" /><strong>Upload log file</strong><span id="upload-name">No file selected yet</span></label>
+          <div class="form-grid">
+            <div class="field-wide"><label for="log-path">Server-side sample path</label><input id="log-path" value="samples/compromise-after-bruteforce.log" /></div>
+            <div><label for="threshold">Threshold</label><input id="threshold" type="number" min="1" max="100" value="5" /></div>
+            <div><label for="year">Year</label><input id="year" type="number" placeholder="2026" /></div>
+          </div>
+          <div class="action-row"><label class="checkbox"><input id="enable-ai" type="checkbox" checked />Add AI + MITRE</label><button id="analyze-sample-btn">Analyze Path</button><button id="analyze-upload-btn" class="accent-alt" disabled>Analyze Upload</button></div>
+        </article>
+        <aside class="panel quick-panel">
+          <div class="section-title"><h2>Source Context</h2></div>
+          <p id="selected-source" class="active-source">samples/compromise-after-bruteforce.log</p>
+          <div class="mini-metrics"><div><span>Parsed</span><strong id="home-parsed">—</strong></div><div><span>Alerts</span><strong id="home-alerts">—</strong></div><div><span>Critical/High</span><strong id="home-high">—</strong></div></div>
+          <div class="sample-list"><h3>Recommended samples</h3><code>samples/clean-business-hours.log</code><code>samples/compromise-after-bruteforce.log</code><code>samples/password-spray.log</code></div>
+        </aside>
+      </section>
+    </section>
+
+    <section id="overview-section" class="page-section">
+      <section class="metrics">
+        <div class="metric"><span>Parsed</span><strong id="entries-parsed">—</strong></div><div class="metric"><span>Alerts</span><strong id="alert-count">—</strong></div><div class="metric"><span>Critical/High</span><strong id="high-count">—</strong></div><div class="metric"><span>Latest ID</span><strong id="latest-id">—</strong></div>
+      </section>
+      <section class="metrics small-metrics">
+        <div class="metric"><span>New</span><strong id="status-new">0</strong></div><div class="metric"><span>Investigating</span><strong id="status-investigating">0</strong></div><div class="metric"><span>Escalated</span><strong id="status-escalated">0</strong></div><div class="metric"><span>Closed</span><strong id="status-closed">0</strong></div>
+      </section>
+      <section class="dashboard-layout">
+        <section class="main-stack">
+          <article class="panel source-panel"><div class="section-title"><div><h2>Active Analysis</h2><p id="active-source" class="hint">No log selected yet.</p></div></div></article>
+          <section class="chart-grid"><article class="panel chart-card"><div class="section-title"><h2>Severity</h2><span class="tiny-label">alert levels</span></div><canvas id="severity-chart" width="360" height="240"></canvas></article><article class="panel chart-card"><div class="section-title"><h2>Alert Types</h2><span class="tiny-label">detections</span></div><canvas id="type-chart" width="520" height="240"></canvas></article><article class="panel chart-card wide"><div class="section-title"><h2>Activity</h2><span class="tiny-label">failures over time</span></div><canvas id="activity-chart" width="520" height="240"></canvas></article></section>
+        </section>
+        <aside class="side-stack"><article class="panel"><div class="section-title"><h2>Severity Mix</h2></div><div id="severity-bars" class="severity-bars"></div></article><article class="panel"><div class="section-title"><h2>Analysis Runs</h2><button id="refresh-btn" class="secondary">Refresh</button></div><div id="analysis-list" class="list empty">No analyses yet.</div></article></aside>
+      </section>
+    </section>
+
+    <section id="alerts-section" class="page-section">
+      <section class="alerts-layout">
+        <section class="panel findings">
+          <div class="section-title stackable"><div><h2>Alerts Queue <span id="visible-alert-count" class="count-badge">0</span></h2><p class="hint">Work alerts like a queue: set status, investigate, escalate, or close.</p></div><div class="filters"><input id="alert-search" placeholder="Search IP, user, MITRE, title…" /><select id="severity-filter"><option value="">All severities</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option><option>INFO</option></select><select id="type-filter"><option value="">All alert types</option></select><select id="status-filter"><option value="">All statuses</option><option>New</option><option>Investigating</option><option>Escalated</option><option>Closed</option></select><select id="sort-alerts"><option value="severity">Sort by severity</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="failures">Most failures</option></select></div></div>
+          <div id="alerts" class="alerts empty">Run an analysis to see alerts.</div>
+        </section>
+        <aside class="panel"><div class="section-title"><h2>Event Timeline</h2><span class="tiny-label">click to open case</span></div><div id="timeline" class="timeline empty">Run an analysis to build the attack timeline.</div></aside>
+      </section>
+    </section>
+
+    <section id="case-section" class="page-section">
+      <section class="investigation-hero panel"><div><p class="eyebrow">Case Workspace</p><h2 id="investigation-title">Select an alert to investigate</h2><p id="investigation-summary" class="subtext small">Open a case from the Alerts Queue or timeline.</p></div><div class="investigation-actions"><span id="escalation-status" class="pill muted">Not escalated</span><select id="case-status"><option>New</option><option>Investigating</option><option>Escalated</option><option>Closed</option></select><button id="send-higher-btn" class="accent-alt" type="button" disabled>Send to Higher Level</button><button id="close-case-btn" class="secondary" type="button" disabled>Close Case</button><button id="back-dashboard-btn" class="secondary" type="button">Back to Queue</button></div></section>
+      <section class="investigation-grid"><article class="panel"><div class="section-title"><h2>Filtered Log Evidence</h2><span id="filtered-log-count" class="tiny-label">0 lines</span></div><div id="filtered-logs" class="log-lines empty">No alert selected yet.</div></article><aside class="panel"><div class="section-title"><h2>Analyst Notes</h2><span class="tiny-label">saved locally</span></div><textarea id="soc-notes" placeholder="Write analyst notes, questions, or containment actions here…"></textarea><button id="save-notes-btn" class="secondary" type="button">Save Notes</button><div id="response-panel"></div><div id="investigation-panel"></div></aside></section>
+    </section>
+
+    <section id="reports-section" class="page-section">
+      <section class="panel report-page"><div class="section-title"><div><h2>Incident Report</h2><p class="hint">Generated report for the active analysis.</p></div><button id="inline-report-btn" class="secondary" type="button">Load Report</button></div><pre id="report-page-body">Run or select an analysis, then load the report.</pre></section>
+    </section>
+  </main>
+
+  <template id="alert-template"><article class="alert-card"><div class="alert-top"><span class="severity"></span><span class="alert-type"></span><span class="status-tag"></span><select class="status-select"><option>New</option><option>Investigating</option><option>Escalated</option><option>Closed</option></select><button class="secondary investigate-btn" type="button">Open Case</button></div><h3></h3><p class="meta"></p><p class="ai"></p><div class="mitre"></div><details><summary>Evidence and recommended steps</summary><div class="details-body"></div></details></article></template>
+
+  <dialog id="report-modal"><div class="modal-head"><h2>Generated Incident Report</h2><button id="close-report" class="secondary" type="button">Close</button></div><pre id="report-body">Loading report…</pre></dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>

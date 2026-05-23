@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install dependencies",
+      "type": "shell",
+      "command": "python3 -m venv .venv && . .venv/bin/activate && python -m pip install -r requirements.txt",
+      "windows": {
+        "command": "py -3 -m venv .venv; .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run CLI analysis",
+      "type": "shell",
+      "command": ". .venv/bin/activate && python main.py --log samples/auth.log --ai --verbose --report --json",
+      "windows": {
+        "command": ".\\.venv\\Scripts\\python.exe main.py --log samples/auth.log --ai --verbose --report --json"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run API server",
+      "type": "shell",
+      "command": ". .venv/bin/activate && python -m uvicorn api:app --reload",
+      "windows": {
+        "command": ".\\.venv\\Scripts\\python.exe -m uvicorn api:app --reload"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run tests",
+      "type": "shell",
+      "command": ". .venv/bin/activate && python -m pytest -q",
+      "windows": {
+        "command": ".\\.venv\\Scripts\\python.exe -m pytest -q"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
